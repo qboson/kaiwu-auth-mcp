@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaiwu-license-mcp"
+version = "0.2.0"
+description = "Kaiwu SDK license MCP 服务：检查授权、选择/新建 Python 环境、浏览器授权并写入 license"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3.0",
+    "pydantic>=2",
+]
+# kaiwu 由厂商 wheel 安装到目标环境；本服务自身不依赖 kaiwu。
+
+[project.scripts]
+kaiwu-license-mcp = "kaiwu_license_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["kaiwu_license_mcp*"]
